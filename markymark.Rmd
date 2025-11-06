@@ -1,0 +1,77 @@
+---
+title: "MarkyMark"
+author: "EE"
+date: "2025-11-05"
+output:
+  html_document: default
+  pdf_document: default
+  word_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+#Headings
+You can make levels of heading in Rmarkdown documents using hash
+
+# One hash for big headings
+## Two hashes for smaller headings
+### Three hashes for even smaller headings.
+#### etc.
+
+You can make things bold and italic using asterisks on either side of the text. Two asterisks for bold, one for italic.
+
+**I want this bold**
+
+*I want this italic*
+
+# bullet points
+
+You can make bullet points with dashes
+
+- bullet 1
+- bullet 2
+- bullet 3
+
+Don't forget to put a space after the dash
+
+# Quotes
+
+Get quotes using a chevron
+
+> "There is no such thing as a silly question - Siddikins III"
+
+#links
+
+Link: [find Rmd resources here](https://github.com/jenrichmond/RMarkdownThrowdown)
+
+###Pictures
+
+Use ![](output/coogeebondi.png)
+
+# Code
+
+We can intersperse notes and code "chunks", use the insert pulldown.
+
+```{r message=FALSE, warning=FALSE}
+library(tidyverse)
+library(readr)
+library(here)
+```
+
+```{r message=FALSE, warning=FALSE}
+beaches <- read_csv(here("data", "sydneybeaches.csv"))
+```
+# Plot mean bug levels by site
+```{r}
+beaches %>%
+  group_by(Site) %>%
+  summarise(meanbugs = mean(`Enterococci (cfu/100ml)`, na.rm=TRUE)) %>%
+  ggplot(aes(x = Site, y = meanbugs)) +
+  geom_col() +
+  coord_flip()
+```
+
+
+
